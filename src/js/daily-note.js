@@ -81,8 +81,8 @@ let dailyNotePending = false
 
 function openStartupDailyNote({ drafted = false } = {}) {
   if (!dailyNoteStartupOn() || drafted) return
-  // 연결되지 않은 빈 셸 상태에서는 자동 생성을 건너뛴다(뒤에 로컬 파일을 이어 올릴 때 충돌 방지)
-  if (!BOOT_BLOCK && !F.handle && !window.offidiaMobile) {
+  // 클라우드 자동 연결이 꺼져 있어 사용자 확인을 기다리는 동안은 자동 생성을 건너뛴다
+  if (cloudLink() && !F.handle) {
     dailyNotePending = true
     return
   }
