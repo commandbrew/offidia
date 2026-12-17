@@ -34,7 +34,11 @@ function boot(mobile) {
   popInit() // 펼친 팝업의 여는 단추를 다시 누르면 닫기만
   selInit() // 고르기 칸을 앱 메뉴로 펼치기
   dtInit() // 날짜·시간 칸을 앱 달력·시간 목록으로 펼치기
-  S.pageId = (mobile ? pageById(mobile.page)?.id : pageFromHash()) || S.doc.home
+    S.pageId = (mobile ? pageById(mobile.page)?.id : pageFromHash()) || S.doc.home
+  if (!broken && dailyNoteStartupOn()) {
+    const dn = ensureDailyNote({ save: true })
+    if (dn) S.pageId = dn.id
+  }
   expandAncestors(S.pageId)
   setHash(S.pageId, true)
   renderAll()

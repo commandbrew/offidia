@@ -104,6 +104,7 @@ function fillMenu(items) {
       onmousedown: (e) => e.preventDefault(), onclick: () => { if (!it.off) pickMenu(idx) }, onmousemove: () => { if (m.active !== idx) setActive(idx) } },
     it.icon != null ? h('span', { class: 'ic' }, uiIcon(it.icon)) : null,
     h('span', { class: 'lb' }, label, hint ? h('small', { title: typeof hint === 'string' ? hint : null }, hint) : null),
+    'toggle' in it ? h('span', { class: 'tgl' + (it.toggle ? ' on' : '') }) : null,
     checked ? h('span', { class: 'mk' }, svgIcon('check')) : null)
     m.items.push({ ...it, row })
     m.el.append(row)

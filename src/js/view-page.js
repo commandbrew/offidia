@@ -55,6 +55,8 @@ function renderPageBody() {
   if (p.icon) head.append(h('div', { class: 'page-icon', dataset: { mo: 'icon' }, title: edit ? tt('아이콘 바꾸기') : null, onclick: edit ? (e) => pickIcon(e.currentTarget) : null }, iconNode(p.icon)))
   const tools = pageTools(p, edit, pickIcon)
   if (tools) head.append(tools)
+  const dailyNav = renderDailyNav(p)
+  if (dailyNav) head.append(dailyNav)
   ui.page.append(head)
   applyPageLook(p, edit)
   const title = h('h1', { class: 'page-title', dataset: { mo: 'title' }, 'data-edit': 'title', 'data-ph': tt('제목 없음'), spellcheck: 'false' })

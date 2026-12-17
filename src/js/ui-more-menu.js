@@ -134,6 +134,7 @@ function openDocumentMenu(anchor) {
     S.mode === 'edit' && peopleOf().length && { label: tt('구성원…'), icon: 'users', hint: tt('이름 고치기'), action: () => void openPeopleDialog() },
     { section: tt('설정') },
     ...moreMenuExtra(anchor),
+    dailyNoteMenuItem(anchor),
     { label: tt('개인정보처리방침'), icon: 'lock', action: () => window.open('https://cr545l.github.io/offidia/privacy.html', '_blank', 'noopener') },
     mermaidCdnItem(),
     { section: tt('문서 작업') },
