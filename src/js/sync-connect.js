@@ -105,6 +105,11 @@ async function adopt(handle, interactive, trusted = false, own = false) {
   startPolling()
   renderStatus()
   if (dirty()) flush()
+  if (dailyNotePending && dailyNoteStartupOn()) {
+    dailyNotePending = false
+    const dn = ensureDailyNote({ save: true })
+    if (dn && dn.id !== S.pageId) go(dn.id, { replace: true })
+  }
   // 무엇을 했는지 알린다. 클라우드는 부르는 쪽(cloud-ui.js · cloud-core.js)이 알리고, 기억한 이 파일에 말없이 다시 이은 것은 알리지 않는다
   if (interactive && !handle.cloud && !(own && how === 'same')) {
     const name = handleLabel(handle)

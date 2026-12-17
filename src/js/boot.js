@@ -4,7 +4,7 @@ async function resumeConnection(wantEdit, drafted = false) {
     // 클라우드에 이어 둔 파일. 이으면 화면이 클라우드 내용으로 바뀌므로 띠에서 먼저 묻는다(자동 연결을 허락했으면
     // 묻지 않고 잇되, 진행 상황과 [중단]을 띠에 보인다). 이 브라우저에 올리지 못한 임시본이 남아 있으면
     // 임시본 띠에서 복구하거나 버린 뒤에 묻는다(cloudAfterDraft).
-    if (!drafted) cloudStartup(wantEdit)
+    if (!drafted) await cloudStartup(wantEdit)
     return
   }
   // http(s)로 연 페이지를 내준 서버가 WebDAV 쓰기를 받으면 서버의 이 파일에 묻지 않고 잇는다(sync-dav.js): 화면이 곧 방금 받은
@@ -35,7 +35,7 @@ function boot(mobile) {
   selInit() // 고르기 칸을 앱 메뉴로 펼치기
   dtInit() // 날짜·시간 칸을 앱 달력·시간 목록으로 펼치기
     S.pageId = (mobile ? pageById(mobile.page)?.id : pageFromHash()) || S.doc.home
-  if (!broken && dailyNoteStartupOn()) {
+  if (mobile && dailyNoteStartupOn()) {
     const dn = ensureDailyNote({ save: true })
     if (dn) S.pageId = dn.id
   }
@@ -52,7 +52,7 @@ function boot(mobile) {
     return
   }
   const drafted = checkDraft()
-  void resumeConnection(lsGet(modeKey(), null) === 'edit', drafted)
+  void resumeConnection(lsGet(modeKey(), null) === 'edit', drafted).then(() => openStartupDailyNote({ drafted }))
   updInit() // 새 버전 확인과 배지(문서를 읽지 못한 상태에서는 하지 않는다: 업데이트가 시작 문서를 써 넣으면 안 된다)
 }
 

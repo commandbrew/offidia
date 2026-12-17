@@ -196,7 +196,7 @@ function cloudStartup(wantEdit = false, interactive = false) {
   const link = cloudLink()
   if (!link || F.handle || cloudDraftPending()) return
   cloudWantEdit = wantEdit
-  if (link.auto) void cloudResume(interactive, { auto: true })
+  if (link.auto) return cloudResume(interactive, { auto: true })
   else cloudAskBar(link)
 }
 
